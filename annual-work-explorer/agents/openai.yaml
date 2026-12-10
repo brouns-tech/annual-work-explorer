@@ -1,0 +1,9 @@
+interface:
+  display_name: "Annual Work Explorer"
+  short_description: "Turn Jira and Bitbucket work into a visual yearbook"
+  default_prompt: "Use $annual-work-explorer to build my development year in review."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "atlassian"
+      description: "Atlassian issue and development metadata"
