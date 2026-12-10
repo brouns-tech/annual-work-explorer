@@ -17,7 +17,7 @@ python annual-work-explorer/scripts/report.py examples/sample.json /tmp/annual-w
 
 Open year.png, topics.png and pull-requests.png in the output directory. The accompanying metrics.json contains the monthly rates, file buckets, per-commit and per-worklog attribution, PR ranking, exclusions and coverage notes.
 
-For a real run, install the `annual-work-explorer` directory in your agent's skills directory, connect Atlassian MCP, and make `jira-export-tool`, authorized Bitbucket history and Git objects available. Ask “Use $annual-work-explorer for my 2025 development year in Europe/Amsterdam.” The [skill](annual-work-explorer/SKILL.md) handles collection and topic assignment. The [snapshot contract](annual-work-explorer/references/snapshot.md) also supports offline rendering from an existing export.
+For a real run, install the `annual-work-explorer` directory in your agent's skills directory, connect Atlassian MCP, and make `jira-export-tool`, authorized Bitbucket history and Git objects available. Ask “Use $annual-work-explorer for my 2025 development year in Europe/Amsterdam.” For setup alone, ask “Set up my Annual Work Explorer profile.” The [setup workflow](annual-work-explorer/references/setup.md) saves your selected Jira site, Bitbucket workspace and confirmed Git emails in a private run directory. Give a later session the same directory to reuse those choices. The [skill](annual-work-explorer/SKILL.md) handles collection and topic assignment. The [snapshot contract](annual-work-explorer/references/snapshot.md) also supports offline rendering from an existing export.
 
 ## Existing projects
 
