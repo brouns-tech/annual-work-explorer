@@ -41,6 +41,14 @@ Preparation collects Bitbucket evidence and prints the JET command, request path
 
 Keep the same JET path for each refresh and preserve its checkpoint after an interrupted export. JET uses the saved issue payloads, comments and worklogs, and may query Jira for matching IDs or Epic children when it needs to discover membership. The index accumulates the requested issues. Use one profile and one seed filter per capture root. You can add explicit keys or expand Jira context in that root. Use a separate capture root for a narrower or unrelated Jira selection. JET 0.4 exposes accumulated issue roles and cannot export a precise scoped view from a project-wide index. If you already have an independently scoped standard JET export, `--jira-db FILE` imports it directly.
 
+From the repository root, Linux x86-64 users with glibc can run the Python MCP bridge from the locked environment.
+
+```sh
+uv run --locked --extra jet python -m jira_export_tool.snapshot --request JET_REQUEST_JSON --db JET_SQLITE --additive
+```
+
+Use a JET installation appropriate to the host when running outside this checkout. Saved captures can be analyzed and rendered with the default AWE environment.
+
 The Bitbucket host protocol is unchanged. Dispatch its `executeRead` requests on the saved workspace. `bitbucketGet` is a host operation for GET requests to the fixed `https://api.bitbucket.org` origin. Allow the scoped branch collection and selected PR activity and commits routes. Send `{"data": API_RESPONSE}`. Return `{"unavailable": true, "reason": "..."}` when an optional capability is absent so the capture can record the gap. Keep credentials with their hosts.
 
 The import checks the JET database identity, integrity, prepared scope and issue selection roles. The capture contains `jira.sqlite`, `bitbucket.json`, a copy of the profile, and `manifest.json`. Jira issue payloads, comments, worklogs and context roles all come from SQLite. The manifest records the reporting window, timestamps, stable source IDs, selection, coverage gaps and artifact checksums. Capture dates bound a collection run across distinct services. A scope can finish with recorded source gaps. A preparation or failed import leaves the existing completed generation available.

@@ -34,6 +34,8 @@ For live verification, choose a bounded sample that exercises the decision being
 Run the unit tests and choose an end-to-end check that crosses the interface you changed. Jira changes should prove that JET writes the required records to SQLite and that AWE imports them offline. Changes to metrics should reconcile totals against the saved evidence, including work outside topics. Changes to capture reuse should prove a failed refresh preserves the previous generation.
 
 ```sh
-python -m unittest discover -s tests -v
-uvx zensical build --strict
+uv sync --locked
+uv run --locked python -m unittest discover -s tests -v
+uv run --locked python annual-work-explorer/scripts/report.py examples/sample.json /tmp/annual-work-explorer
+uv run --locked --group docs zensical build --strict
 ```

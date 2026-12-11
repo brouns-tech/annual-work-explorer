@@ -8,11 +8,11 @@ A personal development yearbook for Jira and Bitbucket. An agent gathers evidenc
 
 ## Try it
 
-With Python 3.11+, Git and Pillow installed, run the fictional example from the repository root.
+With Python 3.11 or later, Git, and uv, run the fictional example from the repository root.
 
 ```sh
-python -m pip install 'Pillow>=10.1'
-python annual-work-explorer/scripts/report.py examples/sample.json /tmp/annual-work-explorer
+uv sync --locked
+uv run --locked python annual-work-explorer/scripts/report.py examples/sample.json /tmp/annual-work-explorer
 ```
 
 Open year.png, topics.png and pull-requests.png in the output directory. The accompanying metrics.json contains the monthly rates, file buckets, per-commit and per-worklog attribution, PR ranking, exclusions and coverage notes.
@@ -27,7 +27,16 @@ The [capture workflow](annual-work-explorer/references/capture.md) saves Jira an
 
 Use the [AWE development skill](.agents/skills/awe-development/SKILL.md) when changing the project. The [design doc](docs/index.md) explains the source boundaries, saved artifacts, and reporting rules.
 
-Preview the documentation with `uvx zensical serve` or build it with `uvx zensical build --strict` from the repository root.
+Run the tests and build the documentation from the repository root.
+
+```sh
+uv run --locked python -m unittest discover -s tests -v
+uv run --locked --group docs zensical build --strict
+```
+
+Preview the documentation with `uv run --locked --group docs zensical serve`. Use `uv lock` after changing dependencies and commit the updated lockfile.
+
+The default environment can analyze and render saved captures. On Linux x86-64 with glibc, use `uv sync --locked --extra jet` to install the optional JET wheel for Jira capture through an authenticated MCP host. Include `--extra jet` when running the JET Python module through uv. The standalone `jet snapshot` CLI is installed separately. See the [capture workflow](annual-work-explorer/references/capture.md) for both entry points.
 
 ## Existing projects
 
