@@ -19,7 +19,15 @@ Open year.png, topics.png and pull-requests.png in the output directory. The acc
 
 In a checkout, ask “Set up Annual Work Explorer for me.” The agent should follow the [setup workflow](annual-work-explorer/references/setup.md) in this chat. It checks access, discovers Jira sites, Bitbucket workspaces and Git author emails, asks about ambiguous choices, and saves your profile. The same prompt reuses the saved profile on a later run. You can also install the `annual-work-explorer` directory in your agent’s skills directory.
 
-When you want the report, ask “Use $annual-work-explorer for my 2025 development year in Europe/Amsterdam.” The [skill](annual-work-explorer/SKILL.md) uses JET (`jira-export-tool` 0.2.0 or later) to export Jira issues and worklogs through the authenticated Atlassian MCP connection. The [snapshot contract](annual-work-explorer/references/snapshot.md) supports offline rendering from an existing export.
+When you want the report, ask “Use $annual-work-explorer for my 2025 development year in Europe/Amsterdam.” The [skill](annual-work-explorer/SKILL.md) uses JET’s SQLite snapshot interface (`jira-export-tool` 0.4.0 or later) for Jira issues, worklogs and comments. AWE reads Jira evidence from the finished SQLite export and uses JET’s additive mode to reuse saved issues on refresh. The [snapshot contract](annual-work-explorer/references/snapshot.md) supports offline rendering from an existing export.
+
+The [capture workflow](annual-work-explorer/references/capture.md) saves Jira and Bitbucket evidence with a checksummed manifest. Later sessions can reuse it, refine topics from saved Epic summaries, and regenerate the metrics and cards offline.
+
+## Development
+
+Use the [AWE development skill](.agents/skills/awe-development/SKILL.md) when changing the project. The [design doc](docs/index.md) explains the source boundaries, saved artifacts, and reporting rules.
+
+Preview the documentation with `uvx zensical serve` or build it with `uvx zensical build --strict` from the repository root.
 
 ## Existing projects
 

@@ -2,6 +2,18 @@
 
 Use UTF-8 JSON, integer PR numbers and timezone-aware ISO timestamps. All identifiers must be stable across pages. Keep the snapshot with the report to preserve provenance. This is the normalized agent-to-renderer contract, independent of the exporter's schema.
 
+## Offline reporting layers
+
+The [capture workflow](capture.md) writes source artifacts keyed by stable Jira issue and worklog IDs, Bitbucket repository UUIDs and PR numbers, and Git object IDs. Subsequent outputs include fingerprints of their saved inputs.
+
+| File | Contents and keys |
+|---|---|
+| `grouping.json` | Resolved issue and Epic membership, PR eligibility, deduplication decisions, unresolved links, file buckets and worklog attribution. Issue records are keyed by Jira key, commit records by repository, PR number and SHA, and worklogs by worklog ID. |
+| `summaries.json` | One summary per issue and Epic. Issue records link to descriptions and comment IDs. Epic records reference their own issue summary and child keys. The agent can refine the saved summaries using those references. |
+| `topics.json` | Up to ten named topics, Epic membership and rationale, unassigned Epics, and topic assignment by issue key. A topic rerun consumes the same summaries. |
+| `detailed.json` | Eligible and excluded PR decisions, observed closure and review evidence, retained commit and worklog records, file buckets, assignments and coverage. Non-Epic and unassigned work remains present. |
+| `metrics.json` and cards | Monthly and annual figures, peak verified months, ranked topics, distinct reviewed PRs and direct PR effort. Totals and rankings derive from the detailed records and carry forward coverage limitations. |
+
 | Field | Contents |
 |---|---|
 | year, timezone | Calendar year as an integer and IANA zone name |
