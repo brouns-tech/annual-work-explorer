@@ -2,18 +2,13 @@
 
 Annual Work Explorer (AWE) turns your Jira worklogs and Bitbucket pull requests into a development year in review. It reports logged time, code churn, topics, and review activity as three PNG cards and an auditable `metrics.json`.
 
-![Fictional example of the year-in-review card](examples/cards/year.png)
+## Install
 
-## Quick start
-
-From the repository root, use Python 3.11 or later and uv to render a fictional report. The example runs without Atlassian credentials or JET.
+From the repository root, use Python 3.11 or later and uv.
 
 ```sh
 uv sync --locked
-uv run --locked python annual-work-explorer/scripts/report.py examples/sample.json /tmp/annual-work-explorer
 ```
-
-Open `year.png`, `topics.png`, and `pull-requests.png` in the output directory. The JSON file records the evidence and coverage behind the figures.
 
 ## Build your own report
 

@@ -36,6 +36,5 @@ Run the unit tests and choose an end-to-end check that crosses the interface you
 ```sh
 uv sync --locked
 uv run --locked python -m unittest discover -s tests -v
-uv run --locked python annual-work-explorer/scripts/report.py examples/sample.json /tmp/annual-work-explorer
 uv run --locked --group docs zensical build --strict
 ```
