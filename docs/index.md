@@ -29,7 +29,9 @@ For live verification, choose a bounded sample that exercises the decision being
 - **Timing.** Use Bitbucket `created_on` for creation-to-merge elapsed time. It can include draft time. Use a provider terminal event or verified evidence from the provider-identified merge commit for the merge time. Report first-comment intervals separately and show sample sizes. Incomplete evidence stays visible as a coverage gap.
 - **Rates.** Calculate churn per logged hour only for verified periods. An explicitly bounded issue or PR sample supports reconciliation and testing while leaving monthly and annual rates unavailable.
 
-## Development checks
+## Development
+
+Use the repository’s `awe-development` skill when contributing. Run these commands from the repository root.
 
 Run the unit tests and choose an end-to-end check that crosses the interface you changed. Jira changes should prove that JET writes the required records to SQLite and that AWE imports them offline. Changes to metrics should reconcile totals against the saved evidence, including work outside topics. Changes to capture reuse should prove a failed refresh preserves the previous generation.
 
@@ -38,3 +40,5 @@ uv sync --locked
 uv run --locked python -m unittest discover -s tests -v
 uv run --locked --group docs zensical build --strict
 ```
+
+Preview the documentation with `uv run --locked --group docs zensical serve`. After changing dependencies, run `uv lock` and commit the updated lockfile.
