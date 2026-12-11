@@ -33,8 +33,10 @@ def read_commit(repo, sha):
         if not path:
             next(stats)
             path = next(stats)
+        added, removed = (None, None) if adds == b"-" else (int(adds), int(deletes))
         record["files"].append(dict(path=path.decode(errors="surrogateescape"),
-                                    lines=None if adds == b"-" else int(adds) + int(deletes)))
+                                    added=added, removed=removed,
+                                    lines=None if added is None else added + removed))
     return record
 
 

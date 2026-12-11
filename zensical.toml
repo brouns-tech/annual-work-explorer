@@ -1,0 +1,6 @@
+[project]
+site_name = "Annual Work Explorer"
+site_description = "Design and development notes for Annual Work Explorer"
+docs_dir = "docs"
+site_dir = "site"
+nav = [{ "Design" = "index.md" }]
