@@ -4,7 +4,7 @@ Use one durable, private run directory per wrap. Keep it outside the skill insta
 
 ## Resume before discovery
 
-Look for `profile.json` in the run directory. If present, run `python scripts/setup_profile.py show RUN_DIR` from the skill folder. Use the saved scope and identity, including email exclusions. An ordinary resume needs no identity scan, network call or repeated questions. Report a malformed or unsupported profile and offer repair. Only change the profile on an explicit edit. Revalidate choices affected by that edit, particularly account IDs and emails when switching scope or contributor. Use a separate run directory for a different wrap.
+Look for `profile.json` in the run directory. If present, run `python scripts/setup_profile.py show RUN_DIR` from the skill folder. Use the saved scope and identity, including email exclusions and the Jira project under `site.project` when present. An ordinary resume needs no identity scan, network call or repeated questions. Report a malformed or unsupported profile and offer repair. Only change the profile on an explicit edit. Revalidate choices affected by that edit, particularly account IDs and emails when switching scope or contributor. Use a separate run directory for a different wrap.
 
 ## Conduct setup in chat
 
@@ -38,6 +38,8 @@ If there are several emails, show all of them and ask which to include or exclud
 ## Save the choices
 
 Supply a JSON object in this format on standard input to `python scripts/setup_profile.py save RUN_DIR`. Use `--replace` for an explicitly requested edit. The helper validates the identity, writes atomically with private file permissions and rejects accidental overwrites.
+
+If the user selects a Jira project, also save its `id`, `key` and `name` under `site.project`.
 
 ```json
 {
