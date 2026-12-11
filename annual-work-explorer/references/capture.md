@@ -41,13 +41,13 @@ Preparation collects Bitbucket evidence and prints the JET command, request path
 
 Keep the same JET path for each refresh and preserve its checkpoint after an interrupted export. JET uses the saved issue payloads, comments and worklogs, and may query Jira for matching IDs or Epic children when it needs to discover membership. The index accumulates the requested issues. Use one profile and one seed filter per capture root. You can add explicit keys or expand Jira context in that root. Use a separate capture root for a narrower or unrelated Jira selection. JET 0.4 exposes accumulated issue roles and cannot export a precise scoped view from a project-wide index. If you already have an independently scoped standard JET export, `--jira-db FILE` imports it directly.
 
-From the repository root, Linux x86-64 users with glibc can run the Python MCP bridge from the locked environment.
+The default uv environment includes JET on Linux x86-64 with glibc. Run the Python MCP bridge from the repository root.
 
 ```sh
-uv run --locked --extra jet python -m jira_export_tool.snapshot --request JET_REQUEST_JSON --db JET_SQLITE --additive
+uv run --locked python -m jira_export_tool.snapshot --request JET_REQUEST_JSON --db JET_SQLITE --additive
 ```
 
-Use a JET installation appropriate to the host when running outside this checkout. Saved captures can be analyzed and rendered with the default AWE environment.
+On other platforms, run JET on a supported host and import the finished SQLite export. If the wheel is incompatible with your Linux x86-64 environment, such as Alpine Linux, use `uv sync --locked --no-install-package jira-export-tool` to set up offline analysis and rendering, then pass `--no-sync` to `uv run`.
 
 The Bitbucket host protocol is unchanged. Dispatch its `executeRead` requests on the saved workspace. `bitbucketGet` is a host operation for GET requests to the fixed `https://api.bitbucket.org` origin. Allow the scoped branch collection and selected PR activity and commits routes. Send `{"data": API_RESPONSE}`. Return `{"unavailable": true, "reason": "..."}` when an optional capability is absent so the capture can record the gap. Keep credentials with their hosts.
 

@@ -6,10 +6,6 @@ requires-python = ">=3.11"
 dependencies = [
     "Pillow>=10.1",
     "tzdata",
-]
-
-[project.optional-dependencies]
-jet = [
     "jira-export-tool>=0.4.0; sys_platform == 'linux' and platform_machine == 'x86_64'",
 ]
 

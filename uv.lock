@@ -11,13 +11,9 @@ name = "annual-work-explorer"
 version = "0.0.0"
 source = { virtual = "." }
 dependencies = [
+    { name = "jira-export-tool", marker = "platform_machine == 'x86_64' and sys_platform == 'linux'" },
     { name = "pillow" },
     { name = "tzdata" },
-]
-
-[package.optional-dependencies]
-jet = [
-    { name = "jira-export-tool", marker = "platform_machine == 'x86_64' and sys_platform == 'linux'" },
 ]
 
 [package.dev-dependencies]
@@ -27,11 +23,10 @@ docs = [
 
 [package.metadata]
 requires-dist = [
-    { name = "jira-export-tool", marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'jet'", specifier = ">=0.4.0" },
+    { name = "jira-export-tool", marker = "platform_machine == 'x86_64' and sys_platform == 'linux'", specifier = ">=0.4.0" },
     { name = "pillow", specifier = ">=10.1" },
     { name = "tzdata" },
 ]
-provides-extras = ["jet"]
 
 [package.metadata.requires-dev]
 docs = [{ name = "zensical", specifier = ">=0.1.6" }]

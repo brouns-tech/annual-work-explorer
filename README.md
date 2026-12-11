@@ -21,7 +21,7 @@ Open `year.png`, `topics.png`, and `pull-requests.png` in the output directory. 
 2. **Capture evidence.** Choose a reporting window and repositories. AWE saves Bitbucket and Git evidence alongside the Jira SQLite export from JET 0.4.0 or later. [Capture guide](annual-work-explorer/references/capture.md)
 3. **Analyze and render offline.** Reuse the saved capture to group work by issue and Epic, refine topics, and rebuild the metrics and cards. [AWE skill](annual-work-explorer/SKILL.md) · [Snapshot contract](annual-work-explorer/references/snapshot.md)
 
-On Linux x86-64 with glibc, use `uv sync --locked --extra jet` to install JET’s optional Python MCP bridge. Use `--extra jet` when invoking that bridge with `uv run`. The [capture guide](annual-work-explorer/references/capture.md) also covers the standalone `jet snapshot` CLI.
+`uv sync --locked` installs JET on Linux x86-64 with glibc. For other environments, see the [capture guide](annual-work-explorer/references/capture.md) for running JET on a supported host and importing its SQLite export.
 
 ## Development
 
